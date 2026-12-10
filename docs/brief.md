@@ -19,6 +19,15 @@ timestamps. Suitable for content-based, collaborative, hybrid and sequential rec
 The behavioural patterns were generated from predefined assumptions about preference and
 engagement, so results demonstrate methodology, not production performance.
 
+The brief itself does not link the data. The CSVs are in the course study-material repo
+(private, BredaUniversityADSAI org):
+`BredaUniversityADSAI/Yr3ElectivesStudyMaterial`, folder `RecommenderSystems/project_data/`
+(interactions.csv about 4.4 MB, users.csv 29 KB, videos.csv 67 KB, as of commit 2026-11-16).
+The same repo holds the textbook PDF (`RecommenderSystems/2016_Book_RecommenderSystems.pdf`) and
+the practice notebooks (`RecommenderSystems/self_study/`: collaborative_filtering, content_based;
+the hybrid and sequential notebook the brief mentions is not there). The practice notebooks use
+MovieLens 20M from Kaggle (grouplens/movielens-20m-dataset), not the project data.
+
 ### Final goal
 
 The system generates a **ranked list of videos for a user**. The question is not "will the user
@@ -132,3 +141,7 @@ training window; diversity = $1 - \text{ILS}$, the mean pairwise dissimilarity w
 - Liu et al. (2022), Monolith. arXiv:2209.07663
 - McNee, Riedl & Konstan (2006), "Being accurate is not enough". doi:10.1145/1125451.1125659
 - Burke (2002), hybrid recommender survey. doi:10.1023/A:1021240730564
+- Herlocker et al. (2004), evaluating CF recommenders. doi:10.1145/963770.963772
+- Koren, Bell & Volinsky (2009), matrix factorization techniques. doi:10.1109/MC.2009.263
+- Sarwar et al. (2001), item-based CF. doi:10.1145/371920.372071
+- Pariser (2011), *The Filter Bubble*. Penguin Press.
