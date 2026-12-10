@@ -21,6 +21,8 @@ def diversity(ranked: list, category: dict, k: int = 10) -> float:
     """1 - intra-list similarity, with similarity 1 for two videos of the same category, else 0."""
     cats = [category[v] for v in ranked[:k]]
     n = len(cats)
+    if n < 2:
+        return float("nan")  # undefined for fewer than two videos; evaluate() skips it
     same = sum(cats[a] == cats[b] for a in range(n) for b in range(a + 1, n))
     return 1 - same / (n * (n - 1) / 2)
 
@@ -46,6 +48,6 @@ def evaluate(recs: dict, targets: dict, category: dict, share: dict, n_catalogue
         f"Recall@{k}": np.mean([recall_at_k(r, targets[u], k) for r, u in zip(top, users)]),
         f"coverage@{k}": len({v for r in top for v in r}) / n_catalogue,
         f"novelty@{k}": np.mean([-np.log2(share[v]) for r in top for v in r]),
-        f"diversity@{k}": np.mean([diversity(r, category, k) for r in top]),
+        f"diversity@{k}": np.nanmean([diversity(r, category, k) for r in top]),
         "users": len(users),
     }

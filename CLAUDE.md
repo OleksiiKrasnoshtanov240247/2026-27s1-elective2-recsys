@@ -69,13 +69,18 @@ column names.
 ## Layout
 
 ```
-data/raw/          input CSVs (hand-placed, git-ignored)
+data/raw/          input CSVs (hand-placed, git-ignored); ml-latest-small/ is MovieLens for
+                   the self-study notebooks only, never used by the project
 data/processed/    derived parquet (git-ignored)
 models/            trained artefacts (git-ignored)
 src/recsys/        library code: data loading, split, retrieval, ranking, reordering, metrics
+scripts/           runnable entry points (evaluate.py prints the results table)
+tests/             pytest
 app/               demo (Streamlit is the default choice unless decided otherwise)
-notebooks/         Alex's own hand-written study notebooks. Do not create, edit or run
-                   notebooks here unless asked.
+notebooks/         analysis notebooks on the project data, with charts and plain-language notes,
+                   numbered in reading order (01_data_exploration, 02_split_and_baselines, ...).
+                   They import from src/recsys and must run top to bottom with Run All.
+personal/          Alex's own self-study material (course practice notebooks). Do not touch.
 docs/brief.md      assignment text and formulas
 ```
 
