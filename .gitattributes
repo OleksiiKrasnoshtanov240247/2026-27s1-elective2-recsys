@@ -1,0 +1,32 @@
+# Line endings are normalised to LF in the repository and on checkout.
+#
+# Without this, a Windows editor writes CRLF, a macOS editor writes LF, and
+# every diff touches every line of the file.
+* text=auto eol=lf
+
+# Windows batch files genuinely require CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary formats. Never diffed, never line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.xlsx binary
+*.parquet binary
+*.pkl binary
+*.h5 binary
+*.onnx binary
+*.pt binary
+*.ckpt binary
+
+# Generated files: Collapsed in Pull Request diffs, still reviewed when it
+# matters. uv.lock is committed on purpose - it is what makes the project
+# reproducible - but nobody reads its diff line by line.
+uv.lock linguist-generated=true -diff
+
+# Notebooks diff badly even with outputs stripped. Marked so that a Pull
+# Request touching one does not drown the rest of the review.
+*.ipynb linguist-documentation=true

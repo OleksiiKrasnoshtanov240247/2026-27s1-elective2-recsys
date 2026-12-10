@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model artefacts: the dataset is downloaded by hand, models are rebuilt by scripts.
+# The .gitkeep files keep the folders in the repo.
+data/raw/*
+data/processed/*
+models/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Claude Code per-user settings
+.claude/settings.local.json
